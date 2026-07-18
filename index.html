@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Дорджи Годаев — AI / ML Engineer · портфолио</title>
+<style>
+  :root{
+    --bg:#f4f5f9; --ink:#14161f; --muted:#5c6373; --card:#ffffff; --line:#e4e7f0;
+    --accent:#5b53ff; --accent2:#00b8d9; --chip:#eef0f7; --chip-ink:#4a5060;
+    --llm:#5b53ff; --de:#3f74e6; --nlp:#0aa5c2; --cv:#e0344f; --ml:#1f9d63;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0b0d14;--ink:#eef0f7;--muted:#9aa2b6;--card:#141824;--line:#242a3a;
+      --accent:#8b84ff;--accent2:#3fd0ec;--chip:#1b2030;--chip-ink:#aab2c6;
+      --llm:#8b84ff;--de:#6f9bff;--nlp:#3fd0ec;--cv:#ff6178;--ml:#43c98a;}
+  }
+  :root[data-theme="light"]{--bg:#f4f5f9;--ink:#14161f;--muted:#5c6373;--card:#fff;--line:#e4e7f0;--accent:#5b53ff;--chip:#eef0f7;--chip-ink:#4a5060;--llm:#5b53ff;--de:#3f74e6;--nlp:#0aa5c2;--cv:#e0344f;--ml:#1f9d63;}
+  :root[data-theme="dark"]{--bg:#0b0d14;--ink:#eef0f7;--muted:#9aa2b6;--card:#141824;--line:#242a3a;--accent:#8b84ff;--chip:#1b2030;--chip-ink:#aab2c6;--llm:#8b84ff;--de:#6f9bff;--nlp:#3fd0ec;--cv:#ff6178;--ml:#43c98a;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  a{color:inherit}
+  /* hero */
+  header.hero{padding:72px 0 34px;position:relative;overflow:hidden}
+  header.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--accent) 42%,transparent),transparent 62%);filter:blur(20px);opacity:.5;z-index:0}
+  header .wrap{position:relative;z-index:1}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.035em;margin:12px 0 6px;text-wrap:balance;font-weight:820}
+  .tagline{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:60ch;margin:14px 0 0}
+  .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;text-decoration:none;font-weight:650;font-size:14.5px;border:1px solid var(--line);background:var(--card);transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:transparent}
+  .metrics{display:flex;gap:30px;flex-wrap:wrap;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+  .metric b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
+  .metric span{font-size:13px;color:var(--muted)}
+  /* filter */
+  .filterbar{display:flex;gap:8px;flex-wrap:wrap;margin:40px 0 22px;position:sticky;top:0;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(8px);padding:12px 0;z-index:5}
+  .fbtn{padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13.5px;font-weight:650;cursor:pointer;transition:.15s}
+  .fbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  /* grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;padding-bottom:40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 34px -18px rgba(0,0,0,.4)}
+  .card .top{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:0 0 auto}
+  .badge{font-size:11px;font-weight:750;letter-spacing:.03em;color:var(--c);text-transform:uppercase}
+  .card h3{margin:2px 0 6px;font-size:19px;letter-spacing:-.02em}
+  .card p.desc{margin:0 0 12px;font-size:14px;color:var(--muted);flex:0 0 auto}
+  .role{font-size:12.5px;color:var(--ink);background:var(--chip);border-radius:8px;padding:6px 10px;margin-bottom:12px}
+  .role b{color:var(--c)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .chip{font-size:11.5px;font-weight:600;color:var(--chip-ink);background:var(--chip);border-radius:999px;padding:3px 10px}
+  .card .go{margin-top:auto;display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;color:var(--c);text-decoration:none}
+  .card .go:hover{gap:11px}
+  footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--muted);font-size:14px}
+  footer a{color:var(--accent);text-decoration:none;font-weight:650}
+  .theme-toggle{position:fixed;top:16px;right:20px;z-index:20;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer}
+  .hide{display:none!important}
+  @media(max-width:640px){header.hero{padding:52px 0 24px}.metrics{gap:20px}}
+</style>
+</head>
+<body>
+<button class="theme-toggle" onclick="(function(){var r=document.documentElement;var d=(r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));r.setAttribute('data-theme',d==='dark'?'light':'dark')})()">◐ тема</button>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AI / ML Engineer</div>
+    <h1>Дорджи Годаев</h1>
+    <p class="tagline">Строю ИИ-продукты полного цикла: от LLM-агентов и RAG до дата-платформ,
+    компьютерного зрения и вывода моделей в прод. Ценю проверяемость и честные метрики.</p>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/GDV-prog" target="_blank" rel="noopener">GitHub · GDV-prog ↗</a>
+      <a class="btn" href="mailto:godaevdv@gmail.com">godaevdv@gmail.com</a>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>9</b><span>проектов в портфолио</span></div>
+      <div class="metric"><b>4</b><span>LLM / AI-агента</span></div>
+      <div class="metric"><b>6</b><span>направлений (LLM · DE · NLP · CV · MLOps · ML)</span></div>
+      <div class="metric"><b>1</b><span>в проде (юридический RAG-бот)</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="filterbar" id="filter">
+    <button class="fbtn" data-f="all" aria-pressed="true">Все</button>
+    <button class="fbtn" data-f="llm" aria-pressed="false">LLM / Агенты</button>
+    <button class="fbtn" data-f="de" aria-pressed="false">Data Engineering</button>
+    <button class="fbtn" data-f="nlp" aria-pressed="false">NLP</button>
+    <button class="fbtn" data-f="cv" aria-pressed="false">Computer Vision</button>
+    <button class="fbtn" data-f="ml" aria-pressed="false">MLOps / ML</button>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <article class="card" data-cat="llm" style="--c:var(--llm)">
+      <div class="top"><span class="dot"></span><span class="badge">LLM / RAG · в проде</span></div>
+      <h3>pocket-law-ai</h3>
+      <p class="desc">RAG-агент «карманный юрист» по законам РФ: Telegram-бот с обязательной проверяемой цитатой статьи-источника. Дипломный флагман.</p>
+      <div class="role"><b>Моя роль:</b> слой бота — aiogram, FSM, форматтер, 152-ФЗ, ~73 теста</div>
+      <div class="chips"><span class="chip">LangGraph</span><span class="chip">aiogram</span><span class="chip">Qdrant</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span></div>
+      <a class="go" href="https://github.com/GDV-prog/pocket-law-ai" target="_blank" rel="noopener">Открыть репозиторий →</a>
+    </article>
+
+    <article class="card" data-cat="llm" style="--c:var(--llm)">
+      <div class="top"><span class="dot"></span><span class="badge">LLM · Мультиагент</span></div>
+      <h3>datamind-sql-agent</h3>
+      <p class="desc">Text-to-SQL аналитика: загружаешь CSV, спрашиваешь на естественном языке — агенты генерируют SQL, выполняют и рисуют график.</p>
+      <div class="role"><b>Моя роль:</b> ведущий / фулстек — FastAPI, LangGraph, S3, plot_tools, Streamlit</div>
+      <div class="chips"><span class="chip">LangGraph</span><span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">S3</span></div>
+      <a class="go" href="https://github.com/GDV-prog/datamind-sql-agent" target="_blank" rel="noopener">Открыть репозиторий →</a>
+    </article>
+
+    <article class="card" data-cat="llm" style="--c:var(--llm)">
+      <div class="top"><span class="dot"></span><span class="badge">LLM · Агент</span></div>
+      <h3>find-my-movie</h3>
+      <p class="desc">Диалоговый агент-консультант по фильмам поверх базы 8142 фильмов; гибридный поиск (e5-large + BM25, RRF) и веб-поиск отзывов.</p>
+      <div class="role"><b>Мой вклад:</b> парсинг датасета, защита от промпт-инъекций, Streamlit-UI</div>
+      <div class="chips"><span class="chip">LangChain</span><span class="chip">Qdrant</span><span class="chip">BM25</span><span class="chip">Tavily</span></div>
+      <a class="go" href="https://github.com/GDV-prog/find-my-movie" target="_blank" rel="noopener">Открыть репозиторий →</a>
+    </article>
+
+    <article class="card" data-cat="de" style="--c:var(--de)">
+      <div class="top"><span class="dot"></span><span class="badge">Data Engineering</span></div>
+      <h3>car-price-data-platform</h3>
+      <p class="desc">Дата-платформа полного цикла: скрейпинг (drom.ru + Telegram) → Airflow ETL → Postgres → дашборд Superset → ML-сервис предсказания цены авто.</p>
+      <div class="role"><b>Моя роль:</b> весь стек (33/33 коммита) — включая зону Airflow</div>
+      <div class="chips"><span class="chip">Airflow</span><span class="chip">Superset</span><span class="chip">PostgreSQL</span><span class="chip">FastAPI</span><span class="chip">Docker</span></div>
+      <a class="go" href="https://github.com/GDV-prog/car-price-data-platform" target="_blank" rel="noopener">Открыть репозиторий →</a>
+    </article>
+
+    <article class="card" data-cat="nlp" style="--c:var(--nlp)">
+      <div class="top"><span class="dot"></span><span class="badge">NLP · QLoRA</span></div>
+      <h3>NLP Multitask</h3>
+      <p class="desc">Четыре NLP-задачи в одном приложении: тональность (TF-IDF/LSTM/rubert), классификация новостей и генерация текста на Qwen2.5-7B + QLoRA.</p>
+      <div class="role"><b>Направление:</b> классика + трансформеры + дообучение LLM</div>
+      <div class="chips"><span class="chip">Transformers</span><span class="chip">QLoRA</span><span class="chip">PyTorch</span><span class="chip">Streamlit</span></div>
+      <a class="go" href="https://github.com/GDV-prog/NLP_Project" target="_blank" rel="noopener">Открыть репозиторий →</a>
+    </article>
+
+    <article class="card" data-cat="cv" style="--c:var(--cv)">
+      <div class="top"><span class="dot"></span><span class="badge">Computer Vision</span></div>
+      <h3>multimodel-image-classifier</h3>
+      <p class="desc">Четыре классификатора изображений под одной навигацией (transfer learning на ResNet): клетки крови, спорт-100, сцены, погода.</p>
+      <div class="role"><b>Мой вклад:</b> модель классификации спорта (ResNet18, 100 классов)</div>
+      <div class="chips"><span class="chip">PyTorch</span><span class="chip">ResNet</span><span class="chip">transfer learning</span><span class="chip">Streamlit</span></div>
+      <a class="go" href="https://github.com/GDV-prog/multimodel-image-classifier" target="_blank" rel="noopener">Открыть репозиторий →</a>
+    </article>
+
+    <article class="card" data-cat="cv" style="--c:var(--cv)">
+      <div class="top"><span class="dot"></span><span class="badge">Computer Vision · Детекция</span></div>
+      <h3>CV · YOLOv11</h3>
+      <p class="desc">Детекция объектов на YOLOv11: лица (mAP@0.5 = 0.88) и промышленные объекты на аэрофото. Streamlit-демо с метриками.</p>
+      <div class="role"><b>Направление:</b> object detection, метрики mAP / IoU</div>
+      <div class="chips"><span class="chip">Ultralytics</span><span class="chip">YOLO</span><span class="chip">PyTorch</span></div>
+      <a class="go" href="https://github.com/GDV-prog/CV_Project_Ph2" target="_blank" rel="noopener">Открыть репозиторий →</a>
+    </article>
+
+    <article class="card" data-cat="ml" style="--c:var(--ml)">
+      <div class="top"><span class="dot"></span><span class="badge">MLOps · Деплой</span></div>
+      <h3>FastAPI + Streamlit Deploy</h3>
+      <p class="desc">End-to-end деплой двух моделей: FastAPI-бэкенд (ResNet18 спорт + BERT rubert-tiny2) и тонкий Streamlit-фронт, контейнеризация, облачный сервер.</p>
+      <div class="role"><b>Направление:</b> вывод моделей в прод, разделение фронт/бэк</div>
+      <div class="chips"><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">MLOps</span><span class="chip">Selectel</span></div>
+      <a class="go" href="https://github.com/GDV-prog/FASTAPI-Streamlit-Deploy" target="_blank" rel="noopener">Открыть репозиторий →</a>
+    </article>
+
+    <article class="card" data-cat="ml" style="--c:var(--ml)">
+      <div class="top"><span class="dot"></span><span class="badge">Классический ML</span></div>
+      <h3>House Prices</h3>
+      <p class="desc">Регрессия цен на недвижимость (Kaggle): полный ML-цикл — EDA, предобработка, подбор гиперпараметров Optuna, Streamlit-приложение.</p>
+      <div class="role"><b>Направление:</b> табличный ML, Optuna, аккуратный пайплайн</div>
+      <div class="chips"><span class="chip">scikit-learn</span><span class="chip">Optuna</span><span class="chip">pandas</span><span class="chip">Streamlit</span></div>
+      <a class="go" href="https://github.com/GDV-prog/House_Prices_Pred_Project" target="_blank" rel="noopener">Открыть репозиторий →</a>
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Дорджи Годаев · AI / ML Engineer &nbsp;·&nbsp;
+    <a href="https://github.com/GDV-prog" target="_blank" rel="noopener">github.com/GDV-prog</a> &nbsp;·&nbsp;
+    <a href="mailto:godaevdv@gmail.com">godaevdv@gmail.com</a>
+    <div style="margin-top:8px;font-size:12.5px;opacity:.7">Часть проектов — командные (роли указаны в карточках и в README репозиториев).</div>
+  </div>
+</footer>
+
+<script>
+  const grid=document.getElementById('grid'), fbar=document.getElementById('filter');
+  fbar.addEventListener('click',e=>{
+    const b=e.target.closest('.fbtn'); if(!b) return;
+    [...fbar.children].forEach(x=>x.setAttribute('aria-pressed', x===b));
+    const f=b.dataset.f;
+    [...grid.children].forEach(c=>{
+      c.classList.toggle('hide', f!=='all' && c.dataset.cat!==f);
+    });
+  });
+</script>
+</body>
+</html>
